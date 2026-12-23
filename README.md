@@ -8,6 +8,10 @@
 
 ![Landing page with a sample workload and its results](docs/screenshots/home-results.jpg)
 
+![The AI intake filled two workload lines from the brief's example sentence, with estimated values marked in yellow for review](docs/screenshots/ai-intake-review.jpg)
+
+![The generated link preview (Open Graph image) for a shared report](docs/screenshots/share-preview.jpg)
+
 **Lighthouse (PageSpeed Insights, mobile, 23 Dec 2026):** Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100. First Contentful Paint 0.9 s, Largest Contentful Paint 0.9 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0. [Full report](https://pagespeed.web.dev/analysis/https-tokentrim-two-kappa-vercel-app/qbk7tas9m3l27gth1yrubz?form_factor=mobile).
 
 ## What it does
