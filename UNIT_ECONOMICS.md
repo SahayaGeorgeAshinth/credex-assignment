@@ -4,23 +4,23 @@
 
 ## What a converted customer is worth to Meterline
 
-Meterline makes money on the spread between what it pays for committed capacity and what it charges customers.
+Meterline earns the spread between its committed-capacity cost and its price.
 
 | Assumption | Value | Why |
 |---|---|---|
-| Typical customer's LLM list spend routed through Meterline | $8,000/month | Teams worth a sales call are the ones TokenTrim flags with over $1,000/month in savings; that usually means $5k–$20k of spend. |
+| Typical customer's LLM list spend routed through Meterline | $8,000/month | Teams flagged with over $1,000/month in savings usually spend $5k–$20k. |
 | Customer price | 20% off list → $6,400/month | The discount the brief tells us to assume. |
-| Meterline's cost | 30% off list → $5,600/month | Committed-use deals with providers and hosts at volume. |
+| Meterline's cost | 30% off list → $5,600/month | Committed-use deals at volume. |
 | Gross profit | $800/month ($9,600/year) | 12.5% gross margin on revenue. |
-| Average customer lifetime | 24 months | Switching gateways is sticky once routing rules are tuned. |
+| Average customer lifetime | 24 months | Gateways are sticky once routing is tuned. |
 | **Lifetime gross profit (LTV)** | **$19,200** | $800 × 24, undiscounted. |
 | Annual revenue per customer | $76,800 | $6,400 × 12. |
 
-Margin is thin, so acquisition has to be cheap. A healthy rule is LTV ≥ 3 × CAC, so **CAC must stay under about $6,400 per paying customer.**
+With LTV ≥ 3 × CAC, **CAC must stay under about $6,400 per paying customer.**
 
 ## Customer acquisition cost by channel
 
-The free tool turns acquisition into two costs: getting a report run (marketing) and turning a high-savings report into a customer (sales).
+Acquisition has two costs: getting a report run (marketing) and turning a high-savings report into a customer (sales).
 
 **Cost per report**, valuing founder or marketer time at $50/hour:
 
@@ -48,7 +48,7 @@ CAC = $1,500 + $20 / *p*. For CAC ≤ $6,400:
 
 $20 / *p* ≤ $4,900 → ***p* ≥ 0.41%**
 
-So the funnel works if **at least 1 in about 250 reports books a call** and 1 in 5 calls closes. As a sanity check against the funnel: if 15% of reports show over $1,000/month in savings and 5% of those book a call, *p* = 0.75%, comfortably above the line. At *p* = 0.75%, CAC ≈ $4,200 and LTV/CAC ≈ 4.6.
+So the funnel works if **at least 1 in about 250 reports books a call** and 1 in 5 calls closes. Check: if 15% of reports show over $1,000/month in savings and 5% of those book a call, *p* = 0.75%, comfortably above the line. At *p* = 0.75%, CAC ≈ $4,200 and LTV/CAC ≈ 4.6.
 
 If the call-to-paid rate is only 10%, calls double and the required *p* rises to about 1.0%. That is the number to watch.
 
@@ -56,14 +56,13 @@ If the call-to-paid rate is only 10%, calls double and the required *p* rises to
 
 Counting ARR as what customers pay Meterline:
 
-- $1,000,000 / $76,800 per customer ≈ **13 customers** at the typical size, or about 26 if the average customer is half that size.
+- $1,000,000 / $76,800 per customer ≈ **13 customers**, or 26 at half that size.
 - At a 20% close rate: 65–130 calls.
-- At *p* = 0.75%: **about 8,700–17,000 reports** over roughly 15 months of selling (allowing 3 months for the sales cycle), which is **600–1,150 reports a month**.
+- At *p* = 0.75%: **about 8,700–17,000 reports** over about 15 selling months: **600–1,150 reports a month**.
 
 For that to be true:
-1. **Traffic:** about 2,000–4,000 visitors a month reaching the tool at a 30% completion rate. That needs SEO comparison pages and the price-change content loop working by month 4, not just launch spikes.
-2. **Mix:** at least 15% of reports come from teams spending over $5k/month. Our first interviews were at $15–110/month, so the indie audience alone won't get there; the Meterline in-dashboard channel and B2B newsletters have to bring in larger teams.
-3. **Trust:** the numbers must hold up when a prospect's engineer checks them, or calls won't convert at 20%. Hence sources for every price and tier.
-4. **Expansion:** customers grow their LLM spend over time (most teams' usage rises month over month), which would lift revenue per customer above the starting $6,400.
+1. **Traffic:** about 2,000–4,000 visitors a month reaching the tool at a 30% completion rate. That needs SEO pages and price-change posts working by month 4.
+2. **Mix:** at least 15% of reports come from teams spending over $5k/month. Our interviews were at $15–110/month, so the Meterline dashboard and B2B newsletters have to bring larger teams.
+3. **Trust:** the numbers must survive a prospect's engineer checking them, or calls won't convert at 20%.
 
-If after three months fewer than 1 in 500 reports books a call, the tool is still worth running as a brand and SEO asset, but it isn't a sales channel, and the plan should change (see METRICS.md).
+If after three months fewer than 1 in 500 reports books a call, the tool is a brand and SEO asset, not a sales channel (see METRICS.md).

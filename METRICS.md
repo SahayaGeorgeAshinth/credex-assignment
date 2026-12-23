@@ -25,7 +25,7 @@ We also watch, but don't steer by, share-link clicks, intake fallbacks by reason
 
 ## What to instrument first
 
-1. **Funnel events, server side, no third-party tracker:** `report_created` (with savings band, verdict, number of lines, whether the AI intake was used), `lead_created` (with intent), and `report_viewed` on `/r/:id` with a referrer (to see which shares bring visitors). Most of this is already in the database; it needs a weekly query, not a new tool.
+1. **Funnel events, server side, no third-party tracker:** `report_created` (with savings band, verdict, number of lines, whether the AI intake was used), `lead_created` (with intent), and `report_viewed` on `/r/:id` with a referrer (to see which shares bring visitors).
 2. **Intake outcomes:** success vs each fallback reason, and how many inferred fields users then edited. A high edit rate on one field (say output tokens) tells us where the prompt or defaults are wrong.
 3. **Top-of-funnel:** a privacy-friendly page-view counter (Vercel Analytics or Plausible) so completion rate has a denominator.
 

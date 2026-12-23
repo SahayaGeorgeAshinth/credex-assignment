@@ -4,9 +4,9 @@
 
 ## Hero
 
-**Headline (7 words):** Find out what your LLM bill should be.
+**Headline (8 words):** Find out what your LLM bill should be.
 
-**Subheadline (22 words):** Describe your workload and see, in seconds, which cheaper models meet your quality bar and which pricing levers you're missing. Free, no login.
+**Subheadline (23 words):** Describe your workload and see, in seconds, which cheaper models meet your quality bar and which pricing levers you're missing. Free, no login.
 
 **Trust line under the hero:** 23 models from 7 providers · official list prices, dated · AI never touches the math
 
