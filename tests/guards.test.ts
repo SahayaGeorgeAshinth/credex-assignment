@@ -4,9 +4,9 @@ import { createMemoryStore } from "@/lib/server/store";
 
 describe("abuse protection", () => {
   it("never allows a daily LLM cap above $5, whatever the environment says", () => {
-    expect(dailyCapUsd({ LLM_DAILY_CAP_USD: "500" } as NodeJS.ProcessEnv)).toBe(HARD_DAILY_CAP_USD);
-    expect(dailyCapUsd({ LLM_DAILY_CAP_USD: "2" } as NodeJS.ProcessEnv)).toBe(2);
-    expect(dailyCapUsd({ LLM_DAILY_CAP_USD: "abc" } as NodeJS.ProcessEnv)).toBe(0);
+    expect(dailyCapUsd({ LLM_DAILY_CAP_USD: "500" })).toBe(HARD_DAILY_CAP_USD);
+    expect(dailyCapUsd({ LLM_DAILY_CAP_USD: "2" })).toBe(2);
+    expect(dailyCapUsd({ LLM_DAILY_CAP_USD: "abc" })).toBe(0);
   });
 
   it("stops LLM calls once the day's reserved spend would pass the cap", async () => {

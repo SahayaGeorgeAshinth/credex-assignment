@@ -25,7 +25,7 @@ export class LlmUnavailableError extends Error {
   }
 }
 
-export function llmConfigFromEnv(env: NodeJS.ProcessEnv = process.env): LlmConfig | null {
+export function llmConfigFromEnv(env: Record<string, string | undefined> = process.env): LlmConfig | null {
   const apiKey = env.LLM_API_KEY?.trim();
   if (!apiKey) return null;
   const provider = env.LLM_PROVIDER === "openai-compatible" ? "openai-compatible" : "anthropic";

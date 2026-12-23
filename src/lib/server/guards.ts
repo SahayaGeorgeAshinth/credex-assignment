@@ -12,7 +12,7 @@ export type LimitName = keyof typeof LIMITS;
 /** The code never allows more than this per day, whatever the env var says. */
 export const HARD_DAILY_CAP_USD = 5;
 
-export function dailyCapUsd(env: NodeJS.ProcessEnv = process.env): number {
+export function dailyCapUsd(env: Record<string, string | undefined> = process.env): number {
   const n = Number(env.LLM_DAILY_CAP_USD ?? "2");
   if (!Number.isFinite(n) || n <= 0) return 0;
   return Math.min(n, HARD_DAILY_CAP_USD);
@@ -51,7 +51,7 @@ export interface SpendPrices {
   outputPerM: number;
 }
 
-export function spendPricesFromEnv(env: NodeJS.ProcessEnv = process.env): SpendPrices {
+export function spendPricesFromEnv(env: Record<string, string | undefined> = process.env): SpendPrices {
   // Defaults are Claude Opus 5.6 list prices, the most expensive model we'd normally configure.
   const inputPerM = Number(env.LLM_INPUT_PRICE_PER_M ?? "4");
   const outputPerM = Number(env.LLM_OUTPUT_PRICE_PER_M ?? "20");
