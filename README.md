@@ -42,7 +42,7 @@ Other commands: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`
 | `DATABASE_URL` | Reports, leads, rate limits, spend cap | Any Postgres (Neon, Supabase). Tables are created on first use; `db/schema.sql` has the same SQL. Required in production. |
 | `LLM_API_KEY` | AI intake | If unset, the intake is off and the form works alone. |
 | `LLM_PROVIDER` | AI intake | `anthropic` (default) or `openai-compatible`. |
-| `LLM_MODEL` | AI intake | Default `claude-opus-5-6`. `claude-haiku-5-5` is about 20x cheaper per call. |
+| `LLM_MODEL` | AI intake | Default `claude-opus-5-6`; `claude-haiku-5-5` is about 20x cheaper per call. The live site uses `openai/gpt-oss-120b` on Groq with `LLM_PROVIDER=openai-compatible` and `LLM_BASE_URL=https://api.groq.com/openai/v1`. |
 | `LLM_BASE_URL` | AI intake | Only for `openai-compatible`, e.g. `https://api.openai.com/v1`. |
 | `LLM_INPUT_PRICE_PER_M`, `LLM_OUTPUT_PRICE_PER_M` | Spend cap | Price of the intake model per 1M tokens. Defaults match Claude Opus 5.6 ($4 / $20). |
 | `LLM_DAILY_CAP_USD` | Spend cap | Default 2. Clamped to 5 in code. |
@@ -74,6 +74,8 @@ No secret is used in client code; the LLM key, database URL and email key are re
 - Long-context price tiers (above 100K–272K tokens per request, depending on the provider) aren't modelled.
 - Routing uses an assumed share of easy requests per task type, stated in the UI and in ARCHITECTURE.md.
 - Prices change. Each report records the date its prices were checked.
+- DeepSeek offers only two current API models (V4 Pro and V4.1 Flash), so it has a flagship and a small model but no mid-tier.
+- Transactional email needs a Resend key and a verified sending domain; without them, leads are still saved and the email step is skipped.
 
 ## Project docs
 

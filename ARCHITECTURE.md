@@ -7,7 +7,7 @@ flowchart LR
   V[Visitor's browser] -->|plain-English text| I[/POST /api/intake/]
   I --> RL1{Per-IP rate limit}
   RL1 --> CAP{Daily LLM spend cap<br/>atomic reserve in Postgres}
-  CAP -->|reserved| LLM[(LLM provider<br/>Anthropic SDK)]
+  CAP -->|reserved| LLM[(LLM provider<br/>Groq gpt-oss-120b live,<br/>Anthropic SDK by default)]
   LLM --> Z[Zod validation +<br/>normaliseIntake]
   Z -->|lines + inferred fields| V
   CAP -->|cap hit / error| FB[Fallback message:<br/>use the manual form]
@@ -60,7 +60,7 @@ Pure TypeScript in `src/lib/engine/engine.ts`, no I/O, shared by browser and ser
 - **Zod** validates three untrusted inputs with one tool: form data, API bodies and LLM output.
 - **Postgres (Neon or Supabase) via `postgres`.** Rate limits and the spend cap need atomic counters shared across serverless instances, which an in-memory map can't give. Plain SQL with `insert … on conflict` and a conditional `update … returning` does both in one round trip. Tables are created on first use, so setup is just a connection string.
 - **Resend over its REST API**, so the app has no email SDK dependency.
-- **Anthropic SDK** for the default intake model, per Anthropic's guidance to use the official SDK; an OpenAI-compatible path exists for teams who want to use a different provider's key.
+- **Anthropic SDK** for the default intake model, per Anthropic's guidance to use the official SDK; an OpenAI-compatible path exists for other providers. The live deployment uses that path with `openai/gpt-oss-120b` on Groq's free tier, so the demo costs nothing to run; the daily cap still applies at Groq's list price.
 - **Vitest** for fast unit tests that run in CI without a browser or database.
 
 ## Keeping LLM cost and latency bounded

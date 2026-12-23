@@ -77,6 +77,7 @@ Benchmarks: Artificial Analysis Intelligence Index v5.1 (https://artificialanaly
 
 - **Few task-specific benchmarks exist for the newest models.** Most placements rest on a general index (AA) or the provider's own description of the model's purpose. Where a provider says a model is meant for classification and extraction (Haiku 5.5, Luna, Flash-Lite), I placed it one tier higher for those tasks than its general score suggests.
 - **"Frontier" is held to the models that top the indexes:** Astra, Fable 5.2, Opus 5.6, Argon, plus Sonnet 5.6 and Sol on everyday text tasks. This is deliberately strict, because a user who picks "must stay frontier" should never be moved off a top model.
+- **DeepSeek has only two current API models.** Its pricing page lists V4 Pro and V4.1 Flash, so the catalog has DeepSeek's flagship and smallest model and no mid-tier.
 - **DeepSeek V4 Pro and GLM-5.3 have no AA score yet.** I placed them at Good, the same as models of similar size and price, rather than leaving them out.
 - **Open-weight models served on Groq have a 131K context window,** so they are capped at Basic for agentic work, where long contexts are common.
 - **Mistral's names no longer match capability:** by Mistral's own evals, the cheaper Mistral 5 Flash outperforms Mistral Large 4. The tiers follow the evidence, not the name.
