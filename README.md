@@ -2,11 +2,13 @@
 
 **A free LLM cost optimizer by Meterline.** Describe your LLM workload in plain English or in a short form, and TokenTrim shows what you spend today, which cheaper models meet your quality bar for each task, which pricing levers you're missing (caching, batch, routing) and how much you'd save a year. It's built for the engineer or founder who picked one model at launch and hasn't had time to revisit it, and every report gets a shareable link.
 
-**Live app:** _deployed URL goes here_ · **Demo video:** _link goes here_
+**Live app:** https://tokentrim-two-kappa.vercel.app · **Demo video:** _link goes here_
 
 ## Screenshots
 
-_Screenshots of the landing page, the AI intake review and the results page go in `docs/screenshots/` once the app is deployed._
+![Landing page with a sample workload and its results](docs/screenshots/home-results.jpg)
+
+**Lighthouse (PageSpeed Insights, mobile, 23 Dec 2026):** Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100. First Contentful Paint 0.9 s, Largest Contentful Paint 0.9 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0. [Full report](https://pagespeed.web.dev/analysis/https-tokentrim-two-kappa-vercel-app/qbk7tas9m3l27gth1yrubz?form_factor=mobile).
 
 ## What it does
 
