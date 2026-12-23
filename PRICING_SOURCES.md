@@ -63,7 +63,7 @@ Checked on 2026-12-23. The Anthropic page was read live. The other providers' pa
 - Gemini 4 Argon (`gemini-4-argon`): input $4 / output $20 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-23
   - Prompt caching: write $4 (no write premium) / read $0.2 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-23
   - Batch: 50% off input and output — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-23
-- Gemini 3.1 Pro (preview) (`gemini-3.1-pro-preview`): input $2 / output $12 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-23
+- Gemini 3.1 Pro (`gemini-3.1-pro-preview`): input $2 / output $12 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-23
   - Prompt caching: write $2 (no write premium) / read $0.2 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-23
   - Batch: 50% off input and output — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-23
   - Note: Preview model. Prompts over 200K tokens cost more ($4 in / $18 out).

@@ -85,7 +85,7 @@ export const MODELS: ModelInfo[] = [
     sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
   },
   {
-    id: "gemini-3.1-pro-preview", preview: true, name: "Gemini 3.1 Pro (preview)", providerId: "google", size: "flagship",
+    id: "gemini-3.1-pro-preview", preview: true, name: "Gemini 3.1 Pro", providerId: "google", size: "flagship",
     pricing: { inputPerM: 2, outputPerM: 12, cachedInputPerM: 0.2, cacheWritePerM: null, batchDiscount: 0.5 },
     tiers: t([2, 2, 2, 2, 2, 2]), minCacheTokens: MIN_CACHE,
     sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
