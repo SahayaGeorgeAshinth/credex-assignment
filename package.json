@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "docs:pricing": "tsx scripts/pricing-sources.ts > PRICING_SOURCES.md"
   },
   "engines": {
     "node": ">=20"
@@ -31,6 +32,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.31",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"
   }
