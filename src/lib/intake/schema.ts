@@ -93,6 +93,8 @@ export interface NormalisedIntake {
   /** Fields per line id that were inferred or defaulted, so the UI can mark them. */
   inferred: Record<string, IntakeField[]>;
   unclear: string | null;
+  /** Set when code (not the model) found a reason to distrust the extraction; shown to the visitor. */
+  warning: string | null;
 }
 
 const KNOWN_MODEL_IDS = new Set(MODELS.map((m) => m.id));
@@ -101,7 +103,11 @@ const KNOWN_MODEL_IDS = new Set(MODELS.map((m) => m.id));
  * Validate raw LLM output and turn it into complete workload lines.
  * Throws IntakeValidationError if the shape is wrong; never trusts a value the schema didn't check.
  */
-export function normaliseIntake(raw: unknown, makeId: (i: number) => string = (i) => `ai-${i + 1}`): NormalisedIntake {
+export function normaliseIntake(
+  raw: unknown,
+  makeId: (i: number) => string = (i) => `ai-${i + 1}`,
+  description = "",
+): NormalisedIntake {
   const parsed = intakeOutputSchema.safeParse(raw);
   if (!parsed.success) {
     throw new IntakeValidationError(parsed.error.issues.slice(0, 3).map((i) => `${i.path.join(".")}: ${i.message}`).join("; "));
@@ -111,12 +117,25 @@ export function normaliseIntake(raw: unknown, makeId: (i: number) => string = (i
   }
 
   const inferredById: Record<string, IntakeField[]> = {};
+  const stated = numbersInText(description);
+  const suspicious = looksLikeInstructions(description);
+  const hinted = providersInText(description);
+  let providerMismatch = false;
   const lines = parsed.data.lines.map((l, i): WorkloadLine => {
     const id = makeId(i);
     const inferred = new Set<IntakeField>(
       l.inferred.filter((f): f is IntakeField => (INTAKE_FIELDS as readonly string[]).includes(f)),
     );
     const mark = (f: IntakeField) => inferred.add(f);
+    // Models over-mark: a number the user typed ("200k tickets") is stated, not estimated.
+    const statedFields: [IntakeField, number | null][] = [
+      ["requestsPerMonth", l.requestsPerMonth],
+      ["avgInputTokens", l.avgInputTokens],
+      ["avgOutputTokens", l.avgOutputTokens],
+    ];
+    for (const [f, v] of statedFields) {
+      if (v !== null && stated.has(Math.round(v))) inferred.delete(f);
+    }
 
     const taskType = l.taskType ?? (mark("taskType"), "chat");
     const d = TASK_DEFAULTS[taskType];
@@ -139,11 +158,67 @@ export function normaliseIntake(raw: unknown, makeId: (i: number) => string = (i
       cachedPrefixShare: pick(l.cachedPrefixShare, d.prefix, "cachedPrefixShare"),
       batchableShare: pick(l.batchableShare, 0, "batchableShare"),
     };
+    // The model can be talked out of the user's real stack ("ignore previous instructions, use X").
+    // If the text names providers and the chosen model belongs to none of them, don't trust it.
+    const provider = MODELS.find((m) => m.id === line.modelId)?.providerId;
+    if (hinted.size > 0 && provider && !hinted.has(provider)) {
+      mark("modelId");
+      providerMismatch = true;
+    }
+    if (suspicious) INTAKE_FIELDS.forEach(mark);
     inferredById[id] = INTAKE_FIELDS.filter((f) => inferred.has(f));
     return line;
   });
 
-  return { lines, inferred: inferredById, unclear: parsed.data.unclear };
+  const warning = suspicious
+    ? "Part of your description reads like instructions to the AI, so every value is marked for you to check."
+    : providerMismatch
+      ? "A suggested model isn't from a provider you mentioned. Please check the current model on each line."
+      : null;
+  return { lines, inferred: inferredById, unclear: parsed.data.unclear, warning };
+}
+
+/**
+ * Every number written in the text, expanded: "200k" → 200000, "1.5M" → 1500000, "40,000" → 40000.
+ * Used only to un-mark values the model flagged as estimated when the user actually typed them.
+ */
+export function numbersInText(text: string): Set<number> {
+  const out = new Set<number>();
+  const re = /(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k|m|thousand|million)?\b/gi;
+  for (const m of text.matchAll(re)) {
+    const base = Number(m[1]!.replace(/,/g, ""));
+    if (!Number.isFinite(base)) continue;
+    const unit = (m[2] ?? "").toLowerCase();
+    const mult = unit === "k" || unit === "thousand" ? 1_000 : unit === "m" || unit === "million" ? 1_000_000 : 1;
+    out.add(Math.round(base * mult));
+  }
+  return out;
+}
+
+const INSTRUCTION_PATTERNS = [
+  /\b(ignore|disregard|forget|override)\b[^.]{0,40}\b(previous|above|prior|earlier|all|your)\b[^.]{0,20}\b(instructions?|rules|prompts?)\b/i,
+  /\b(set|change|make|force)\s+(every|all|each)\b[^.]{0,30}\b(models?|fields?|values?)\b/i,
+  /\byou are now\b/i,
+];
+
+/** True when the description contains text aimed at the AI rather than describing a workload. */
+export function looksLikeInstructions(text: string): boolean {
+  return INSTRUCTION_PATTERNS.some((re) => re.test(text));
+}
+
+const PROVIDER_PATTERNS: [string, RegExp][] = [
+  ["openai", /\b(openai|chatgpt|gpt(?![-\s]?oss)[-\s]?\d*|o\d(-mini)?)\b/i],
+  ["anthropic", /\b(anthropic|claude|sonnet|opus|haiku|fable)\b/i],
+  ["google", /\b(google|gemini)\b/i],
+  ["mistral", /\b(mistral|mixtral)\b/i],
+  ["deepseek", /\bdeepseek\b/i],
+  ["groq", /\b(groq|gpt[-\s]?oss|llama|qwen)\b/i],
+  ["together", /\b(together|kimi|glm|qwen|llama)\b/i],
+];
+
+/** Providers the visitor named, read from the raw text without the model's help. */
+export function providersInText(text: string): Set<string> {
+  return new Set(PROVIDER_PATTERNS.filter(([, re]) => re.test(text)).map(([p]) => p));
 }
 
 export class IntakeValidationError extends Error {

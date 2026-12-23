@@ -116,7 +116,7 @@ export function Optimizer() {
         signal: AbortSignal.timeout(30_000),
       });
       const data = (await res.json()) as
-        | { ok: true; lines: WorkloadLine[]; inferred: Inferred; unclear: string | null }
+        | { ok: true; lines: WorkloadLine[]; inferred: Inferred; unclear: string | null; warning?: string | null }
         | { ok: false; message: string };
       if (!data.ok) {
         setIntakeMsg({ kind: "warn", text: data.message });
@@ -130,8 +130,8 @@ export function Optimizer() {
         setResult(null);
         const estimated = Object.values(inf).reduce((n, f) => n + f.length, 0);
         setIntakeMsg({
-          kind: "info",
-          text: `We filled in ${mapped.length} workload line${mapped.length === 1 ? "" : "s"}. ${
+          kind: data.warning ? "warn" : "info",
+          text: `${data.warning ? `${data.warning} ` : ""}We filled in ${mapped.length} workload line${mapped.length === 1 ? "" : "s"}. ${
             estimated ? `${estimated} value${estimated === 1 ? " was" : "s were"} estimated and marked in yellow; check them, then calculate.` : "Check the values, then calculate."
           }${data.unclear ? ` One question: ${data.unclear}` : ""}`,
         });

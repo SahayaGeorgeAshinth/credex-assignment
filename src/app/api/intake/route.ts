@@ -54,7 +54,7 @@ export async function POST(req: Request) {
     if (!result.ok) {
       return fallback(503, "daily_cap", "The AI helper has reached today's usage limit. The form below works the same, it just takes a minute longer.");
     }
-    const intake = normaliseIntake(result.value.json);
+    const intake = normaliseIntake(result.value.json, undefined, description);
     return json({ ok: true, ...intake });
   } catch (error) {
     if (error instanceof IntakeValidationError) {
