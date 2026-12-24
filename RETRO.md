@@ -28,8 +28,8 @@ _[Your answer: which tools, for what, what you didn't trust them with, one time 
 
 ## 5. Self-rating (1–10), one sentence each
 
-- **Discipline:** _[ ]_ — _[reason; be honest that work started on day 5]_
-- **Code quality:** _[ ]_ — _[ ]_
-- **Design sense:** _[ ]_ — _[ ]_
-- **Problem-solving:** _[ ]_ — _[ ]_
-- **Product thinking:** _[ ]_ — _[ ]_
+- **Discipline: 5** — I started on day 5 because of other projects, then finished in time.
+- **Code quality: 7** — It has 29 tests, but AI wrote most of the code.
+- **Design sense: 7** — The page is simple and fast, but I didn't test it with users.
+- **Problem-solving: 8** — Testing the live app turned up two real bugs, and both got fixed.
+- **Product thinking: 8** — I talked to people who pay for AI and used what they said.
