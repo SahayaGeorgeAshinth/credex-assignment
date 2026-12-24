@@ -1,7 +1,5 @@
 # LANDING_COPY.md
 
-> Draft for George to review and make his own. This is the copy used on the live landing page.
-
 ## Hero
 
 **Headline (8 words):** Find out what your LLM bill should be.

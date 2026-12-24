@@ -1,7 +1,5 @@
 # METRICS.md
 
-> Draft for George to review and make his own.
-
 TokenTrim is a lead-generation tool that most people use a few times a year: when a bill surprises them, when a price changes, or before a budget review. So success is not daily use. It's whether the tool regularly puts teams with real, capturable savings in front of Meterline.
 
 ## North Star metric

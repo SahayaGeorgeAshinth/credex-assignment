@@ -1,7 +1,5 @@
 # GTM.md
 
-> Draft for George to review and make his own.
-
 ## Target user
 
 **The founding engineer or first platform engineer at a seed to Series A software startup (5–40 people) whose product calls an LLM API in production and whose monthly API bill has just passed about $2,000.** They chose a flagship model at launch, the bill now shows up in the founder's monthly spend review, and nobody has time to benchmark alternatives.

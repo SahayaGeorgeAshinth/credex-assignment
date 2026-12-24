@@ -1,7 +1,5 @@
 # UNIT_ECONOMICS.md
 
-> Draft for George to review and make his own. All numbers are assumptions, stated so they can be argued with.
-
 ## What a converted customer is worth to Meterline
 
 Meterline earns the spread between its committed-capacity cost and its price.
