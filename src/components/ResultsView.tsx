@@ -112,16 +112,22 @@ export function LineBreakdown({ result, lines }: { result: ReportResult; lines: 
                 {formatNumber(input.avgInputTokens)} in / {formatNumber(input.avgOutputTokens)} out tokens
               </p>
             )}
-            <div className="flow">
-              <span>{modelName(r.currentModelId)} · {formatUsd(r.currentCost)}/mo</span>
-              <span className="arrow" aria-hidden="true">→</span>
-              <span className="sr-only">changes to</span>
-              <span>
-                {modelName(r.recommendedModelId)}
-                {r.routingTargetId ? ` + ${formatPct(r.routingShare)} routed to ${modelName(r.routingTargetId)}` : ""} ·{" "}
-                {formatUsd(r.optimisedCost)}/mo
-              </span>
-            </div>
+            {r.savings >= 0.01 ? (
+              <div className="flow">
+                <span>{modelName(r.currentModelId)} · {formatUsd(r.currentCost)}/mo</span>
+                <span className="arrow" aria-hidden="true">→</span>
+                <span className="sr-only">changes to</span>
+                <span>
+                  {modelName(r.recommendedModelId)}
+                  {r.routingTargetId ? ` + ${formatPct(r.routingShare)} routed to ${modelName(r.routingTargetId)}` : ""} ·{" "}
+                  {formatUsd(r.optimisedCost)}/mo
+                </span>
+              </div>
+            ) : (
+              <div className="flow">
+                <span>Stays on {modelName(r.currentModelId)} · {formatUsd(r.currentCost)}/mo</span>
+              </div>
+            )}
             <p style={{ margin: "8px 0 0" }}>{r.reason}</p>
             {r.warnings.map((w) => (
               <p className="notice warn small" key={w} style={{ marginTop: 8 }}>{w}</p>

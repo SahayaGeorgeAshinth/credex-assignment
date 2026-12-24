@@ -4,7 +4,10 @@ import { useState } from "react";
 
 export function SharePanel({ url, savingsText }: { url: string; savingsText: string }) {
   const [copied, setCopied] = useState(false);
-  const text = `TokenTrim says my team could save ${savingsText} on LLM costs. Check yours:`;
+  const efficient = /^\$0(\.00)?\b/.test(savingsText);
+  const text = efficient
+    ? "TokenTrim says our LLM setup is already efficient. Check yours:"
+    : `TokenTrim says my team could save ${savingsText} on LLM costs. Check yours:`;
   return (
     <section className="card" aria-labelledby="share-title">
       <h2 id="share-title">Share this report</h2>
