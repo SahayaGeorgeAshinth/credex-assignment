@@ -20,7 +20,7 @@ First, safety. A preview model can change or stop working, so a company can't bu
 
 Second, trust. A 99% saving on an untested model sounds fake. If the first report someone sees looks too good to be true, they won't believe the rest of the app, and they won't share it or book a call with Meterline.
 
-After the change, the same report recommended DeepSeek V4.1 Flash instead, a normal production model. We also added an option to only suggest models from your current provider, because one of the people I talked to (D) is happy with Claude and doesn't want to switch.
+After the change, the same report recommended DeepSeek V4.1 Flash instead, a normal production model. We also added an option to only suggest models from your current provider, which fits what D told me: he is happy with Claude and doesn't want to switch.
 
 ## 3. How your intake prompt evolved: one input that broke an early version and how you fixed it
 
@@ -48,4 +48,4 @@ Where it was wrong: AI missed a lot of edge cases. The intake trusted the AI mod
 - **Code quality: 7** — It has 29 tests, but AI wrote most of the code. The tests cover the cost engine, the AI output checks and the spend cap, and CI runs lint, type-check, tests and build on every push.
 - **Design sense: 7** — The page is simple and fast, but I didn't test it with users. Lighthouse gave it 100 on mobile, but I don't know yet whether a stranger understands the form without help.
 - **Problem-solving: 8** — Testing the live app turned up two real bugs, and both got fixed. One was a prompt injection that changed the user's model, and the other marked typed numbers as guesses.
-- **Product thinking: 8** — I talked to people who pay for AI and used what they said. D's answer led to the "stay with my provider" option, and the small bills I heard about are why the app says so honestly when savings are small.
+- **Product thinking: 8** — I talked to people who pay for AI and used what they said. What D said fits the "stay with my provider" option, and the small bills I heard about fit the app's honest answer when savings are small.

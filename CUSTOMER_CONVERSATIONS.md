@@ -21,7 +21,7 @@ Notes from real conversations George had with people who pay for LLMs. They were
 
 **Most surprising thing.** He said the bill is a lot for him, but he didn't mention using a cheaper model to bring it down.
 
-**What it changed in the product.** This is exactly the "picked one model at launch and never revisited it" user from the brief, at small scale. It's why TokenTrim's results say honestly when savings are small (under $50/month is called "already efficient" rather than dressed up) and offer price-drop alerts instead of a sales call. It also showed that people like him don't know their token counts, which is why the plain-English intake exists.
+**What it changed in the product.** This is exactly the "picked one model at launch and never revisited it" user from the brief, at small scale. What he said fits how TokenTrim's results handle small savings: under $50/month is called "already efficient" rather than dressed up, with price-drop alerts offered instead of a sales call.
 
 ---
 
@@ -42,7 +42,7 @@ Notes from real conversations George had with people who pay for LLMs. They were
 
 **Most surprising thing.** The cost doesn't bother him, because the product already earns money.
 
-**What it changed in the product.** Not everyone wants to switch providers to save money. This led to the "Only suggest models from my current provider" option, so a team that is happy with its provider still sees savings it can take with a model-name change, caching or batch. His weekly and monthly reports are also a natural batch workload (nobody needs them within the hour), which the batch lever is built to catch.
+**What it changed in the product.** Not everyone wants to switch providers to save money. What he said fits the "Only suggest models from my current provider" option, so a team that is happy with its provider still sees savings it can take with a model-name change, caching or batch. His weekly and monthly reports are also a natural batch workload (nobody needs them within the hour), which the batch lever is built to catch.
 
 ---
 
@@ -63,7 +63,7 @@ Notes from real conversations George had with people who pay for LLMs. They were
 
 **Most surprising thing.** His answer to the bill was to plan building his own AI model rather than to look for a cheaper one.
 
-**What it changed in the product.** TokenTrim includes hosted open-weight models (GPT OSS and Qwen on Groq, Kimi, GLM and Qwen on Together) next to the big providers, so someone thinking "I'll run my own model" can see what an open-weight model costs per month without running anything. His tasks (data clean-up, structured updates) are classification and extraction work, where small models are rated Good.
+**What it changed in the product.** What he said fits a choice already in the product: TokenTrim includes hosted open-weight models (GPT OSS and Qwen on Groq, Kimi, GLM and Qwen on Together) next to the big providers, so someone thinking "I'll run my own model" can see what an open-weight model costs per month without running anything. His tasks (data clean-up, structured updates) are classification and extraction work, where small models are rated Good.
 
 ---
 

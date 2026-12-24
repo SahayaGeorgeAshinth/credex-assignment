@@ -28,18 +28,18 @@ The brief arrived on 19 Dec 2026 (Internshala) and is due 24 Dec 2026, 11:59 PM 
 **Shipped today:** Nothing. I was working on other projects.
 **Learned:** —
 **Stuck on:** —
-**Tomorrow:** Start building; only two days left.
+**Tomorrow:** —
 
 ## Day 5 — 2026-12-23
 **Hours worked:** 4.5 (commits run from about 10:20 AM to 2:25 PM IST)
-**Shipped today:** Read the full brief and decided to build the whole thing in two days with an AI coding agent (Claude) doing most of the implementation while I directed it and made the calls. Collected list prices for 23 models from 7 providers' official pages. Built the deterministic cost engine with 13 tests, the plain-English intake with JSON Schema output, Zod validation and form fallback, Postgres rate limits and an atomic daily LLM spend cap, the form with saved state, the results page, lead capture, shareable report pages with a generated OG image, CI and the engineering docs. Created the public repo, deployed to Vercel, and connected a free Neon database (Singapore region, since India wasn't offered). Set up the AI intake on Groq's free tier (gpt-oss-120b). Lighthouse mobile scored 100 on all four categories. Testing the live intake found two bugs, both fixed with tests (29 in total). Talked to M (24 minutes) about his employee management system.
+**Shipped today:** Asked Claude, an AI coding agent, to build the app; it wrote most of the code and the design. I talked to M, created the GitHub repo, connected GitHub to Vercel, created the Neon database and added the Groq AI key. Claude collected list prices for 23 models from 7 providers' official pages and built the deterministic cost engine with 13 tests, the plain-English intake with JSON Schema output, Zod validation and form fallback, Postgres rate limits and an atomic daily LLM spend cap, the form with saved state, the results page, lead capture, shareable report pages with a generated OG image, CI and the engineering docs. The app is deployed on Vercel with a free Neon database (Singapore region, since India wasn't offered), and the AI intake runs on Groq's free tier (gpt-oss-120b). Lighthouse mobile scored 100 on all four categories. Testing the live intake found two bugs, both fixed with tests (29 in total). The talk with M took 24 minutes.
 **Learned:** Levers only add up honestly if each one is measured on what's left after the previous one. A prompt rule isn't a guarantee: gpt-oss-120b marked numbers I'd typed ("200k tickets") as estimates, and an "ignore previous instructions" line in the description made it swap Claude Sonnet for another model. Both now have checks in code, not just in the prompt. From M: a cheaper model "still costs something instead of nothing", so he wants his own model.
 **Stuck on:** CI failed on the first push because `tsc` rejected test fixtures typed as `NodeJS.ProcessEnv`; fixed by typing the env helpers as plain records. The GitHub integration couldn't create a repo, so I created it myself. Vercel's GitHub app couldn't see the repo until I gave it access.
 **Tomorrow:** Fill in the customer conversation details, finish this log and RETRO.md, set up Resend for the report email, record the demo video, and submit.
 
 ## Day 6 — 2026-12-24
-**Hours worked:** 4 (about 11 AM to 3 PM IST, from today's commits)
-**Shipped today:** Filled in the customer conversations (initials, dates, lengths, a third quote each, and M's stage), this build log and the retro. Fixed an already-efficient line showing an arrow from a model to itself ("Claude Haiku 5.5 → Claude Haiku 5.5"), and the share text that said a team "could save $0.00/month". Recorded a captioned demo video from the live site.
+**Hours worked:** _[ ]_
+**Shipped today:** Answered questions so the customer conversations (initials, dates, lengths, a third quote each, and M's stage), this build log and the retro could be filled in. Claude fixed an already-efficient line showing an arrow from a model to itself ("Claude Haiku 5.5 → Claude Haiku 5.5"), and the share text that said a team "could save $0.00/month". Claude made a captioned demo video from screenshots of the live site.
 **Learned:** The "already efficient" path needs the same care as the big-savings path; it's the honest answer for small users like P, and it read badly.
 **Stuck on:** The report email: Resend needs my own account, a verified domain and an API key, which only I can set up.
 **Tomorrow:** —
