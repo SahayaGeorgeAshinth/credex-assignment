@@ -50,7 +50,7 @@ Notes from real conversations George had with people who pay for LLMs. They were
 
 - **Name or initials:** M
 - **Role:** Developer
-- **Company stage:** _[stage]_
+- **Company stage:** Live, no paid users
 - **Date and length:** Wednesday 23 Dec 2026, 24 minutes
 - **Approximate monthly LLM spend:** about $50–60 (OpenAI API)
 
