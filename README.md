@@ -2,7 +2,7 @@
 
 **A free LLM cost optimizer by Meterline.** Describe your LLM workload in plain English or in a short form, and TokenTrim shows what you spend today, which cheaper models meet your quality bar for each task, which pricing levers you're missing (caching, batch, routing) and how much you'd save a year. It's built for the engineer or founder who picked one model at launch and hasn't had time to revisit it, and every report gets a shareable link.
 
-**Live app:** https://tokentrim-two-kappa.vercel.app · **Demo video:** _link goes here_
+**Live app:** https://tokentrim-two-kappa.vercel.app · **Demo video:** [50-second walkthrough](https://github.com/SahayaGeorgeAshinth/credex-assignment/blob/main/docs/demo/tokentrim-demo.mp4) (silent, captioned, recorded from the live site)
 
 ## Screenshots
 
