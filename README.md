@@ -79,7 +79,7 @@ No secret is used in client code; the LLM key, database URL and email key are re
 - Routing uses an assumed share of easy requests per task type, stated in the UI and in ARCHITECTURE.md.
 - Prices change. Each report records the date its prices were checked.
 - DeepSeek offers only two current API models (V4 Pro and V4.1 Flash), so it has a flagship and a small model but no mid-tier.
-- Transactional email needs a Resend key and a verified sending domain; without them, leads are still saved and the email step is skipped.
+- Transactional email needs a Resend key and a verified sending domain. The live app sends from reports@ashinth.in; a self-hosted copy without a key still saves leads and skips the email step.
 
 ## Project docs
 

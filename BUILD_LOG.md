@@ -39,7 +39,7 @@ The brief arrived on 19 Dec 2026 (Internshala) and is due 24 Dec 2026, 11:59 PM 
 
 ## Day 6 — 2026-12-24
 **Hours worked:** About 4
-**Shipped today:** Answered questions so the customer conversations (initials, dates, lengths, a third quote each, and M's stage), this build log and the retro could be filled in. Claude fixed an already-efficient line showing an arrow from a model to itself ("Claude Haiku 5.5 → Claude Haiku 5.5"), and the share text that said a team "could save $0.00/month". Claude made a captioned demo video from screenshots of the live site.
+**Shipped today:** Answered questions so the customer conversations (initials, dates, lengths, a third quote each, and M's stage), this build log and the retro could be filled in. Claude fixed an already-efficient line showing an arrow from a model to itself ("Claude Haiku 5.5 → Claude Haiku 5.5"), and the share text that said a team "could save $0.00/month". Claude made a captioned demo video from screenshots of the live site. Set up the report email: Claude added ashinth.in in Resend and, after my yes, its four DNS records in Hostinger, and saved the sender address in Vercel; I created the Resend API key, added it in Vercel and redeployed. A test report from the live site reached my Gmail inbox from reports@ashinth.in, and its link opened the report.
 **Learned:** The "already efficient" path needs the same care as the big-savings path; it's the honest answer for small users like P, and it read badly.
-**Stuck on:** The report email: Resend needs my own account, a verified domain and an API key, which only I can set up.
+**Stuck on:** The report email needed my own Resend account, a verified domain and an API key, which only I could set up; it works now.
 **Tomorrow:** —
