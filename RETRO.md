@@ -1,7 +1,5 @@
 # RETRO.md
 
-> Draft: George to read and edit. Questions 1 to 4 were drafted with Claude from George's notes and the project's git history (see question 4).
-
 ## 1. The hardest bug you hit, and how you found it
 
 The hardest bug was a type error that only showed up on GitHub. On 23 Dec the first push to GitHub failed CI, even though every test had passed on the build machine. The GitHub log showed the failure was in the type-check step, not the tests.
@@ -46,8 +44,8 @@ Where it was wrong: AI missed a lot of edge cases. The intake trusted the AI mod
 
 ## 5. Self-rating (1–10), one sentence each
 
-- **Discipline: 5** — I started on day 5 because of other projects, then finished in time.
-- **Code quality: 7** — It has 29 tests, but AI wrote most of the code.
-- **Design sense: 7** — The page is simple and fast, but I didn't test it with users.
-- **Problem-solving: 8** — Testing the live app turned up two real bugs, and both got fixed.
-- **Product thinking: 8** — I talked to people who pay for AI and used what they said.
+- **Discipline: 5** — I started on day 5 because of other projects, then finished in time. The customer talks were spread over the week, but the build itself happened in the last two days, which the git history shows.
+- **Code quality: 7** — It has 29 tests, but AI wrote most of the code. The tests cover the cost engine, the AI output checks and the spend cap, and CI runs lint, type-check, tests and build on every push.
+- **Design sense: 7** — The page is simple and fast, but I didn't test it with users. Lighthouse gave it 100 on mobile, but I don't know yet whether a stranger understands the form without help.
+- **Problem-solving: 8** — Testing the live app turned up two real bugs, and both got fixed. One was a prompt injection that changed the user's model, and the other marked typed numbers as guesses.
+- **Product thinking: 8** — I talked to people who pay for AI and used what they said. D's answer led to the "stay with my provider" option, and the small bills I heard about are why the app says so honestly when savings are small.
