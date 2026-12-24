@@ -5,7 +5,7 @@
 ## Day 1 — 2026-12-19
 **Hours worked:** 0.2 (one 13-minute customer conversation; no build work)
 **Shipped today:** Talked to P, a developer paying about $15 a month for the OpenAI API on a personal RAG chatbot. No code: I was working on other projects.
-**Learned:** P finds the bill "a lot of cost" but hadn't thought about a cheaper model.
+**Learned:** P finds the bill "a lot of cost" but didn't mention trying a cheaper model.
 **Stuck on:** —
 **Tomorrow:** Other project work.
 
