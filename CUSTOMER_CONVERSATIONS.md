@@ -1,15 +1,15 @@
 # CUSTOMER_CONVERSATIONS.md
 
-Notes from real conversations George had with people who pay for LLMs. They were written up from George's own account of each conversation. Quotes are the words as George recalled them; fields in _[brackets]_ are still to be filled in by George.
+Notes from real conversations George had with people who pay for LLMs. They were written up from George's own account of each conversation. Quotes are the words as George recalled them after each conversation, with grammar tidied only; fields in _[brackets]_ are still to be filled in by George. Dates are the days George gave (Saturday, Monday, Wednesday of the build week).
 
 ---
 
 ## Conversation 1 — RAG chatbot developer (LinkedIn)
 
-- **Name or initials:** _[initials]_
+- **Name or initials:** P
 - **Role:** Developer
 - **Company stage:** Individual / personal project
-- **Date and length:** _[date, ~10–15 min]_
+- **Date and length:** Saturday 19 Dec 2026, 13 minutes
 - **Approximate monthly LLM spend:** about $15 (OpenAI API, pay as you go)
 
 **What they use it for.** He built a RAG system and a chatbot on top of it for a personal project, calling the ChatGPT (OpenAI) API and paying as he goes.
@@ -17,7 +17,7 @@ Notes from real conversations George had with people who pay for LLMs. They were
 **Quotes**
 - "Around 15 something dollars" a month on the OpenAI API.
 - He said it's "a lot of cost" for a personal project.
-- _[Quote 3: George to add his exact words]_
+- He picked ChatGPT "for intelligence", and he is "worried about cost."
 
 **Most surprising thing.** He said the bill is a lot for him, but he didn't mention using a cheaper model to bring it down. _(George to confirm wording.)_
 
@@ -27,10 +27,10 @@ Notes from real conversations George had with people who pay for LLMs. They were
 
 ## Conversation 2 — Creator dashboard founder (college friend)
 
-- **Name or initials:** _[initials]_
+- **Name or initials:** D
 - **Role:** Founder / developer
 - **Company stage:** Early product with paying users
-- **Date and length:** _[date, ~10–15 min]_
+- **Date and length:** Monday 21 Dec 2026, 7 minutes
 - **Approximate monthly LLM spend:** about $110 (Claude API)
 
 **What they use it for.** A platform where someone with a YouTube channel and an Instagram profile manages both from one dashboard. An AI chat box analyses their weekly and monthly reports and how each video performs, using the Claude API.
@@ -38,7 +38,7 @@ Notes from real conversations George had with people who pay for LLMs. They were
 **Quotes**
 - He "roughly spends around $110 monthly" on the Claude API.
 - Cost doesn't bother him because he is "already getting" revenue from it, "so it's working."
-- _[Quote 3: George to add his exact words]_
+- He stays with Claude "for user easy access" and for Claude's capability of "understanding users."
 
 **Most surprising thing.** The cost doesn't bother him, because the product already earns money. _(George to confirm wording.)_
 
@@ -48,10 +48,10 @@ Notes from real conversations George had with people who pay for LLMs. They were
 
 ## Conversation 3 — Employee management system builder (college friend)
 
-- **Name or initials:** _[initials]_
+- **Name or initials:** M
 - **Role:** Developer
 - **Company stage:** _[stage]_
-- **Date and length:** _[date, ~10–15 min]_
+- **Date and length:** Wednesday 23 Dec 2026, 24 minutes
 - **Approximate monthly LLM spend:** about $50–60 (OpenAI API)
 
 **What they use it for.** An employee management system that calls the ChatGPT (OpenAI) API "to manage seats, and optimize data, and data sets."
@@ -59,7 +59,7 @@ Notes from real conversations George had with people who pay for LLMs. They were
 **Quotes**
 - He spends "around 50 to $60" a month on the API.
 - "It was irritating to spend this much amount to API, so I am going to create my own AI model."
-- _[Quote 3: George to add his exact words]_
+- Asked why not a cheaper model: "A cheaper one still costs something, instead of nothing."
 
 **Most surprising thing.** His answer to the bill was to plan building his own AI model rather than to look for a cheaper one. _(George to confirm wording.)_
 
